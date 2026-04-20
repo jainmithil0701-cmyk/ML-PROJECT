@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fracture Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 420px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .confidence {
+            font-size: 16px;
+            color: #00ffcc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🧠 AI Fracture Detection</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="result">
+            Prediction: <b>{{ result }}</b><br>
+            <span class="confidence">Confidence: {{ confidence }}%</span>
+        </div>
+    {% endif %}
+
+    {% if gradcam %}
+        <h3>Grad-CAM Visualization</h3>
+        <img src="{{ gradcam }}">
+    {% endif %}
+
+</div>
+
+</body>
+</html><!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Bone Fracture Detection</title>
+</head>
+<body>
+
+    <h2>Upload X-ray Image</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if result %}
+        <h3>Prediction: {{ result }}</h3>
+    {% endif %}
+
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Fracture Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+            color: white;
+        }
+
+        button {
+            background: #00c6ff;
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .preview {
+            margin-top: 15px;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 AI Fracture Detection</h1>
+    <p>Upload an X-ray image and let AI detect fracture</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" id="fileInput" accept="image/*" required>
+        <br>
+        <button type="submit">Predict</button>
+    </form>
+
+    <div class="preview">
+        <img id="previewImage" src="" style="display:none;">
+    </div>
+
+    {% if result %}
+        <div class="result">
+            Prediction: {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const previewImage = document.getElementById("previewImage");
+
+    fileInput.addEventListener("change", function() {
+        const file = this.files[0];
+        if (file) {
+            previewImage.style.display = "block";
+            previewImage.src = URL.createObjectURL(file);
+        }
+    });
+</script>
+
+</body>
+</html> -->
